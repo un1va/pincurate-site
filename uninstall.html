@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sorry to see you go – PinCurate</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="icon" href="icon-128.png">
+  <style>
+    .leave { color-scheme: light dark; max-width: 640px; padding-top: 48px; padding-bottom: 64px; }
+    .leave h1 { font-size: 34px; margin: 0 0 8px; }
+    .leave .sub { color: var(--muted); margin: 0; }
+    .leave form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 24px 0; }
+    .leave fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+    .leave legend, .leave .lab { display: block; padding: 0; margin: 0 0 8px; font-weight: 600; }
+    .opt { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; }
+    .opt input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--teal); }
+    .leave textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+    .send { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+    .send .btn { font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .leave :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    @media (max-width: 560px) { .send { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="logo"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg></span>
+        PinCurate
+      </a>
+      <nav><a href="./#pricing">Pricing</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap leave">
+    <div id="ask">
+      <h1>Sorry to see you go</h1>
+      <p class="sub">One quick question, and it's optional. Your answer helps decide what we fix next.</p>
+      <!-- Sent to the PinCurate uninstall Google Form. Without JavaScript, Google shows its own "recorded" page. -->
+      <form id="form" action="https://docs.google.com/forms/d/e/1FAIpQLSclldzwIJ7QlfOSxaNhTDFUXKGSCC4-SqIWTqYOgr9wXWuM5w/formResponse" method="post">
+        <fieldset>
+          <legend>What made you uninstall PinCurate?</legend>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="It didn't work, or numbers were missing" required> It didn't work, or numbers were missing</label>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="It slowed Pinterest down or got in the way"> It slowed Pinterest down or got in the way</label>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="It lacked something I need"> It lacked something I need</label>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="The free version was too limited, or Pro costs too much"> The free version was too limited, or Pro costs too much</label>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="I was worried about my Pinterest account or privacy"> I was worried about my Pinterest account or privacy</label>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="I only needed it for a short time"> I only needed it for a short time</label>
+          <label class="opt"><input type="radio" name="entry.1635798836" value="Something else"> Something else</label>
+        </fieldset>
+        <label class="lab" for="more">Anything we should know? (optional)</label>
+        <textarea id="more" name="entry.1355911764" rows="3" maxlength="2000"></textarea>
+        <input type="hidden" id="version" name="entry.276539954" value="">
+        <div class="send">
+          <span>We receive only your answer and the version number. Collected with Google Forms, see the <a href="privacy.html">privacy policy</a>.</span>
+          <button class="btn" type="submit">Send</button>
+        </div>
+        <p id="error" role="alert" hidden>That didn't go through. Please try again, or write to <a href="mailto:univa.apps@gmail.com">univa.apps@gmail.com</a>.</p>
+      </form>
+    </div>
+    <div id="thanks" tabindex="-1" hidden>
+      <h1>Thank you</h1>
+      <p class="sub">Your answer helps us decide what to fix next.</p>
+    </div>
+    <p><strong>On a Pro subscription?</strong> Uninstalling doesn't cancel it. Use the link in your purchase email from Dodo Payments, or write to <a href="mailto:univa.apps@gmail.com">univa.apps@gmail.com</a>.</p>
+    <p>Removed it by mistake? <a href="https://chromewebstore.google.com/detail/pincurate-pin-stats-sort/bnkcbbmehafdncafeabkkjbchndgdljo?utm_source=pincurate-site&utm_medium=referral&utm_campaign=uninstall-page" rel="noopener">Add PinCurate again</a>. Your saved pins and watchlist were deleted with the extension.</p>
+  </main>
+  <script>
+    // The extension opens this page as uninstall.html?v=0.2.1; only a plain version number is kept.
+    const v = new URLSearchParams(location.search).get('v') || ''
+    if (/^\d+(\.\d+){0,3}$/.test(v)) document.getElementById('version').value = v
+
+    const form = document.getElementById('form')
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const button = form.querySelector('button')
+      button.disabled = true
+      document.getElementById('error').hidden = true
+      try {
+        // Google's answer cannot be read from here (no-cors); this only fails when the request itself does.
+        await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+        document.getElementById('ask').hidden = true
+        const thanks = document.getElementById('thanks')
+        thanks.hidden = false
+        thanks.focus()
+      } catch {
+        document.getElementById('error').hidden = false
+        button.disabled = false
+      }
+    })
+  </script>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Univa Apps. PinCurate is not affiliated with Pinterest.</p>
+      <p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></p>
+    </div>
+  </footer>
+</body>
+</html>
