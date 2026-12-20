@@ -92,6 +92,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 footer a { color: var(--muted); margin-right: 16px; }
 footer p { margin: 0; }
+footer .badge-link { margin-right: 0; display: inline-flex; align-items: center; }
 
 @media (max-width: 560px) {
   nav a:not(.btn) { display: none; }
